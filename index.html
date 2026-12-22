@@ -60,4 +60,48 @@ function filterProducts() {
 
 searchBox.addEventListener('input', filterProducts);
 categoryBox.addEventListener('change', filterProducts);
+
+const productCards = document.querySelectorAll('#marketplace .product');
+
+productCards.forEach(product => {
+  const details = product.innerText.trim();
+
+  const button = document.createElement('button');
+  button.textContent = 'View Details';
+  button.style.cssText = 'background:#123b2a;color:white;padding:12px 20px;border:0;border-radius:9px;margin-top:12px;font-weight:bold;';
+
+  product.appendChild(button);
+
+  button.addEventListener('click', () => {
+    const modal = document.createElement('div');
+
+    modal.style.cssText = 'position:fixed;inset:0;background:#0009;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;';
+
+    const panel = document.createElement('div');
+    panel.style.cssText = 'background:white;padding:25px;border-radius:16px;width:100%;max-width:450px;color:#123b2a;';
+
+    const heading = document.createElement('h2');
+    heading.textContent = 'Product Details';
+
+    const info = document.createElement('p');
+    info.textContent = details;
+    info.style.cssText = 'white-space:pre-line;line-height:1.8;color:#555;';
+
+    const note = document.createElement('p');
+    note.textContent = 'Contact supplier for pricing and availability.';
+
+    const close = document.createElement('button');
+    close.textContent = 'Close';
+    close.style.cssText = 'background:#123b2a;color:white;padding:12px 25px;border:0;border-radius:8px;';
+
+    close.onclick = () => modal.remove();
+    modal.onclick = e => {
+      if (e.target === modal) modal.remove();
+    };
+
+    panel.append(heading, info, note, close);
+    modal.appendChild(panel);
+    document.body.appendChild(modal);
+  });
+});
 </script></body></html>
