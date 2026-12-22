@@ -23,7 +23,16 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 <a class="cat" href="#marketplace"><div class="emoji">🥬</div><h3>Fresh produce</h3><p>Fresh crops and agricultural harvests.</p></a>
 </div></div></section>
 <section class="section tint" id="marketplace"><div class="wrap"><div class="section-head"><div><div class="kicker">Marketplace preview</div><h2>Discover agricultural products.</h2><p class="sub">A sample of how product listings will appear on AgroWorld.</p></div><a class="btn" href="#sellers">List your product</a></div><div class="products">
-<article class="product"><div class="pic">🌶️</div><div class="info"><div class="tag">Seeds · Malaysia</div><h3>Chilli Seeds</h3><p>Seeds for growers and small-scale farms.</p><div class="price">Contact supplier</div><div class="note">Sample listing · Not available for purchase</div></div></article>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px">
+<input id="productSearch" type="search" placeholder="Search agricultural products..." style="flex:1;min-width:200px;padding:14px;border:1px solid #dce5dc;border-radius:10px;font-size:15px">
+<select id="categoryFilter" style="padding:14px;border:1px solid #dce5dc;border-radius:10px;font-size:15px;background:white">
+<option value="all">All Categories</option>
+<option value="seeds">Seeds</option>
+<option value="seedlings">Seedlings</option>
+<option value="fertilizers">Fertilizers</option>
+<option value="fresh produce">Fresh Produce</option>
+</select>
+</div><article class="product"><div class="pic">🌶️</div><div class="info"><div class="tag">Seeds · Malaysia</div><h3>Chilli Seeds</h3><p>Seeds for growers and small-scale farms.</p><div class="price">Contact supplier</div><div class="note">Sample listing · Not available for purchase</div></div></article>
 <article class="product"><div class="pic">🌱</div><div class="info"><div class="tag">Seedlings · Thailand</div><h3>Tropical Fruit Seedlings</h3><p>Young tropical fruit plants from a nursery.</p><div class="price">Contact supplier</div><div class="note">Sample listing · Not available for purchase</div></div></article>
 <article class="product"><div class="pic">🍍</div><div class="info"><div class="tag">Fresh produce · Philippines</div><h3>Fresh Pineapple</h3><p>Fresh harvest for wholesale enquiries.</p><div class="price">Contact supplier</div><div class="note">Sample listing · Not available for purchase</div></div></article>
 </div></div></section>
@@ -31,4 +40,24 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 <section class="section tint" id="about"><div class="wrap"><div class="section-head"><div><div class="kicker">Our direction</div><h2>Built to connect the agricultural world.</h2><p class="sub">We are starting with a focused regional marketplace, then expanding as the community and operations grow.</p></div></div><div class="steps"><div class="step"><b>01 · Start in Asia</b><h3>Build the community</h3><p>Connect growers, nurseries, suppliers and buyers in selected Asian markets.</p></div><div class="step"><b>02 · Build trust</b><h3>Reliable connections</h3><p>Develop product information, seller profiles and clear enquiry processes.</p></div><div class="step"><b>03 · Expand globally</b><h3>Cross-border growth</h3><p>Explore international trade when logistics, regulations and verification are ready.</p></div></div><div class="notice"><strong>Prototype notice:</strong> This is the first visual website draft. Product listings are examples only. Accounts, payments, seller verification, shipping and international trade functions are not connected yet.</div></div></section>
 </main>
 <footer><div class="wrap foot"><div><div class="brand" style="color:#fff"><span class="mark" style="background:#2d704e">🌱</span>AgroWorld</div><small>Connecting Agriculture Beyond Borders.</small></div><small>© 2026 AgroWorld · Early concept preview</small></div></footer>
-</body></html>
+<script>
+const searchBox = document.getElementById('productSearch');
+const categoryBox = document.getElementById('categoryFilter');
+const products = document.querySelectorAll('#marketplace .product');
+
+function filterProducts() {
+  const search = searchBox.value.toLowerCase();
+  const category = categoryBox.value;
+
+  products.forEach(product => {
+    const content = product.innerText.toLowerCase();
+    const matchSearch = content.includes(search);
+    const matchCategory = category === 'all' || content.includes(category);
+
+    product.style.display = matchSearch && matchCategory ? '' : 'none';
+  });
+}
+
+searchBox.addEventListener('input', filterProducts);
+categoryBox.addEventListener('change', filterProducts);
+</script></body></html>
