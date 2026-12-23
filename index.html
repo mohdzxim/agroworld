@@ -105,97 +105,10 @@ productCards.forEach(product => {
   });
 });
 
-// AGROWORLD SELLER REGISTRATION
-const sellerButtons = document.querySelectorAll(
-  '.banner a.btn, .hero a.btn.outline'
-);
 
-sellerButtons.forEach(button => {
-  button.addEventListener('click', event => {
-    event.preventDefault();
-
-    const modal = document.createElement('div');
-
-    modal.style.cssText =
-      'position:fixed;inset:0;background:#0009;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto;';
-
-    const panel = document.createElement('div');
-
-    panel.style.cssText =
-      'background:white;padding:25px;border-radius:16px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;color:#123b2a;';
-
-    panel.innerHTML = `
-      <h2>Become an AgroWorld Seller</h2>
-      <p style="color:#66736a;line-height:1.6">
-        Join our agricultural marketplace and connect with buyers.
-      </p>
-
-      <form id="sellerForm">
-        <label>Business / Seller Name</label>
-        <input required name="sellerName" placeholder="Enter your name"
-        style="width:100%;padding:12px;margin:8px 0 16px;border:1px solid #ddd;border-radius:8px">
-
-        <label>Country</label>
-        <input required name="country" placeholder="Your country"
-        style="width:100%;padding:12px;margin:8px 0 16px;border:1px solid #ddd;border-radius:8px">
-
-        <label>Seller Type</label>
-        <select required name="sellerType"
-        style="width:100%;padding:12px;margin:8px 0 16px;border:1px solid #ddd;border-radius:8px">
-          <option value="">Select seller type</option>
-          <option>Individual</option>
-          <option>Farm</option>
-          <option>Nursery</option>
-          <option>Company</option>
-        </select>
-
-        <label>Product Category</label>
-        <select required name="category"
-        style="width:100%;padding:12px;margin:8px 0 16px;border:1px solid #ddd;border-radius:8px">
-          <option value="">Select category</option>
-          <option>Seeds</option>
-          <option>Seedlings</option>
-          <option>Fertilizers</option>
-          <option>Fresh Produce</option>
-          <option>Other</option>
-        </select>
-
-        <label>Business Description</label>
-        <textarea name="description" placeholder="Tell us about your business"
-        style="width:100%;padding:12px;margin:8px 0 16px;border:1px solid #ddd;border-radius:8px;min-height:90px"></textarea>
-
-        <label>Contact Email</label>
-        <input required type="email" name="email" placeholder="example@email.com"
-        style="width:100%;padding:12px;margin:8px 0 20px;border:1px solid #ddd;border-radius:8px">
-
-        <button type="submit"
-        style="width:100%;padding:14px;background:#123b2a;color:white;border:0;border-radius:9px;font-weight:bold">
-          Submit Registration
-        </button>
-      </form>
-
-      <p id="sellerMessage" style="color:#1e6846;font-size:13px"></p>
-
-      <button id="closeSeller"
-      style="width:100%;padding:12px;margin-top:10px;border:1px solid #ddd;border-radius:9px;background:white">
-        Close
-      </button>
-    `;
-
-    modal.appendChild(panel);
-    document.body.appendChild(modal);
-
-    panel.querySelector('#closeSeller').onclick = () => modal.remove();
-
-    modal.onclick = event => {
-      if (event.target === modal) modal.remove();
-    };
-
-    panel.querySelector('#sellerForm').onsubmit = event => {
-      event.preventDefault();
-      panel.querySelector('#sellerMessage').textContent =
-        'Registration form completed! Submission system is coming soon.';
-    };
-  });
+document.querySelectorAll('.banner a.btn, .hero a.btn.outline').forEach(button => {
+  button.href = 'https://docs.google.com/forms/d/e/1FAIpQLSec1kNRRcd2TkJFe5Hf5PFDu20_QIDVJ0fUv-wblz8LpnHkJA/viewform?usp=dialog';
+  button.target = '_blank';
 });
+  
 </script></body></html>
